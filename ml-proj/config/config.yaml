@@ -1,0 +1,41 @@
+# Topic Modeling Configuration File
+# ================================
+# This file contains all configurable parameters for the topic modeling pipeline
+
+# Data Configuration
+data:
+  file_path: 'data/raw/reviews.csv'          # Path to your CSV file with reviews
+  text_column: 'review_text'                 # Name of column containing review text
+  sample_size: null                          # Number of reviews to sample (null = use all)
+  use_sample_data: true                      # true = create sample data, false = use your data
+
+# Text Preprocessing Configuration
+preprocessing:
+  min_word_length: 3                         # Minimum word length to keep
+  min_doc_length: 10                         # Minimum document length (in words)
+  min_word_count: 5                          # Minimum frequency for words to include
+
+# Model Configuration
+model:
+  num_topics: 5                              # Number of topics (used if find_optimal_topics = false)
+  find_optimal_topics: true                  # true = automatically find optimal topics
+  min_topics: 2                              # Minimum topics to test (if finding optimal)
+  max_topics: 15                             # Maximum topics to test (if finding optimal)
+  random_state: 42                           # Random seed for reproducibility
+  alpha: 'auto'                              # Document-topic density ('auto' or float)
+  beta: 'auto'                               # Topic-word density ('auto' or float)
+  iterations: 1000                           # Number of training iterations
+  passes: 20                                 # Number of passes through corpus
+
+# Output Configuration
+output:
+  save_model: true                           # Save trained model for reuse
+  save_visualizations: true                  # Create and save plots
+  save_results: true                         # Save topics and document assignments
+  generate_report: true                      # Generate comprehensive report
+
+# Advanced Settings (optional)
+advanced:
+  coherence_metric: 'c_v'                    # Coherence metric ('c_v', 'u_mass', etc.)
+  visualization_tool: 'pyldavis'             # Visualization tool
+  parallel_processing: false                 # Enable parallel processing (if supported)
