@@ -12,13 +12,13 @@ data:
 # Text Preprocessing Configuration
 preprocessing:
   min_word_length: 3                         # Minimum word length to keep
-  min_doc_length: 10                         # Minimum document length (in words)
-  min_word_count: 5                          # Minimum frequency for words to include
+  min_doc_length: 3                          # Minimum document length (in words)
+  min_word_count: 2                          # Minimum frequency for words to include
 
 # Model Configuration
 model:
   num_topics: 5                              # Number of topics (used if find_optimal_topics = false)
-  find_optimal_topics: true                  # true = automatically find optimal topics
+  find_optimal_topics: false                 # true = automatically find optimal topics
   min_topics: 2                              # Minimum topics to test (if finding optimal)
   max_topics: 15                             # Maximum topics to test (if finding optimal)
   random_state: 42                           # Random seed for reproducibility

@@ -17,6 +17,7 @@ import os
 import sys
 import yaml
 import pandas as pd
+import numpy as np
 from datetime import datetime
 
 # Add src directory to path
@@ -438,8 +439,6 @@ def create_sample_config():
 
 
 if __name__ == "__main__":
-    # Import required libraries
-    import numpy as np
     
     print("Topic Modeling Pipeline")
     print("=" * 50)
@@ -453,10 +452,10 @@ if __name__ == "__main__":
     success = pipeline.run_complete_pipeline()
     
     if success:
-        print("\n✅ Pipeline completed successfully!")
-        print("\n📊 Check your results in:")
+        print("\n[SUCCESS] Pipeline completed successfully!")
+        print("\n[INFO] Check your results in:")
         print("   - results/project_report.md")
         print("   - visualization/topic_visualization.html")
         print("   - results/plots/")
     else:
-        print("\n❌ Pipeline failed. Check the error messages above.")
+        print("\n[FAILED] Pipeline failed. Check the error messages above.")
